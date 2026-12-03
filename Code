@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b16">
+
+<title>MR.GURU HOTSPOT</title>
+
+<style>
+:root {
+    --blue: #168bff;
+    --cyan: #00d4ff;
+    --green: #18d889;
+    --dark: #050b16;
+    --white: #ffffff;
+    --muted: #b4c2d3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            rgba(3, 8, 18, 0.65),
+            rgba(3, 8, 18, 0.85)
+        ),
+        url("wallpaper.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+
+    background: rgba(3, 10, 25, 0.85);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(0,212,255,0.3);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--cyan)
+    );
+}
+
+.logo h2 {
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.admin-btn {
+    padding: 10px 17px;
+    border: 1px solid var(--cyan);
+    background: transparent;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.wifi-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 5vw, 44px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+
+    background: rgba(16, 80, 58, 0.75);
+    color: var(--green);
+
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+/* SECTION */
+
+.section-title {
+    text-align: center;
+    margin: 35px 15px 25px;
+}
+
+.section-title h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* PACKAGES */
+
+.packages {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;
+}
+
+.package {
+    padding: 27px 20px;
+    text-align: center;
+
+    background: rgba(12, 30, 52, 0.80);
+
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 16px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: 0.3s;
+}
+
+.package:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,212,255,0.15);
+}
+
+.featured {
+    border: 2px solid var(--cyan);
+
+    background: rgba(10, 60, 90, 0.85);
+
+    box-shadow: 0 0 22px rgba(0,212,255,0.2);
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 12px;
+    margin-bottom: 16px;
+
+    border-radius: 20px;
+    background: var(--green);
+    color: #032319;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.package h3 {
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+.price {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--cyan);
+    margin-bottom: 8px;
+}
+
+.duration {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.buy-btn {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        90deg,
+        #0879ee,
+        #00b9ed
+    );
+
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy-btn:hover {
+    opacity: 0.85;
+}
+
+/* PAYMENT MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,0.85);
+
+    z-index: 1000;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+
+    padding: 30px 23px;
+
+    background: rgba(10, 28, 50, 0.97);
+
+    border: 1px solid var(--cyan);
+    border-radius: 17px;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+
+    font-size: 27px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.selected-package {
+    background: rgba(0,0,0,0.3);
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.selected-package strong {
+    color: var(--cyan);
+    font-size: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+
+    background: #071426;
+    border: 1px solid #385575;
+    border-radius: 8px;
+
+    color: white;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--cyan);
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 15px;
+
+    background: #13b879;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ADMIN DASHBOARD */
+
+#adminPanel {
+    display: none;
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.admin-card {
+    padding: 22px;
+
+    background: rgba(12, 30, 52, 0.9);
+
+    border: 1px solid rgba(0,212,255,0.25);
+    border-radius: 12px;
+
+    backdrop-filter: blur(10px);
+}
+
+.admin-card p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.admin-card h2 {
+    color: var(--cyan);
+}
+
+.admin-back {
+    padding: 11px 16px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.notice {
+    background: rgba(65, 48, 10, 0.85);
+    border: 1px solid #8c7131;
+    padding: 15px;
+    border-radius: 9px;
+    color: #ffe4a3;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background: rgba(5,15,30,0.85);
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #29415c;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 70px;
+    padding: 30px 15px;
+
+    background: rgba(3, 10, 25, 0.9);
+
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+footer strong {
+    color: var(--cyan);
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo h2 {
+        font-size: 15px;
+    }
+
+    .admin-btn {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .packages {
+        width: 92%;
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">📶</div>
+
+        <h2>
+            MR.GURU <span>HOTSPOT</span>
+        </h2>
+    </div>
+
+    <button class="admin-btn" onclick="adminLogin()">
+        ADMIN
+    </button>
+
+</header>
+
+<!-- CUSTOMER PORTAL -->
+
+<main id="customerPage">
+
+    <section class="hero">
+
+        <div class="wifi-icon">📡</div>
+
+        <h1>
+            WELCOME TO
+            <span>MR.GURU HOTSPOT</span>
+        </h1>
+
+        <p>
+            Fast. Reliable. Affordable Wi-Fi.<br>
+            Stay connected wherever you are.
+        </p>
+
+        <div class="status">
+            <span class="dot"></span>
+            Affordable internet packages
+        </div>
+
+    </section>
+
+    <section class="section-title">
+
+        <h2>Choose Your Wi-Fi Package</h2>
+
+        <p>
+            Select your preferred package to get connected.
+        </p>
+
+    </section>
+
+    <!-- WIFI PACKAGES -->
+
+    <section class="packages">
+
+        <div class="package featured">
+
+            <span class="tag">BEST STARTER DEAL</span>
+
+            <h3>QUICK ACCESS</h3>
+
+            <div class="price">KES 5</div>
+
+            <div class="duration">30 Minutes</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('Quick Access',5,'30 Minutes')">
+                BUY NOW
+            </button>
+
+        </div>
+
+        <div class="package">
+
+            <h3>1 HOUR</h3>
+
+            <div class="price">KES 10</div>
+
+            <div class="duration">1 Hour</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('1 Hour',10,'1 Hour')">
+                BUY NOW
+            </button>
+
+        </div>
+
+        <div class="package">
+
+            <h3>3 HOURS</h3>
+
+            <div class="price">KES 20</div>
+
+            <div class="duration">3 Hours</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('3 Hours',20,'3 Hours')">
+                BUY NOW
+            </button>
+
+        </div>
+
+        <div class="package">
+
+            <h3>6 HOURS</h3>
+
+            <div class="price">KES 30</div>
+
+            <div class="duration">6 Hours</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('6 Hours',30,'6 Hours')">
+                BUY NOW
+            </button>
+
+        </div>
+
+        <div class="package">
+
+            <h3>12 HOURS</h3>
+
+            <div class="price">KES 40</div>
+
+            <div class="duration">12 Hours</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('12 Hours',40,'12 Hours')">
+                BUY NOW
+            </button>
+
+        </div>
+
+        <div class="package">
+
+            <h3>24 HOURS</h3>
+
+            <div class="price">KES 50</div>
+
+            <div class="duration">24 Hours</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('24 Hours',50,'24 Hours')">
+                BUY NOW
+            </button>
+
+        </div>
+
+        <div class="package">
+
+            <h3>WEEKLY</h3>
+
+            <div class="price">KES 250</div>
+
+            <div class="duration">7 Days</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('Weekly',250,'7 Days')">
+                BUY NOW
+            </button>
+
+        </div>
+
+        <div class="package">
+
+            <h3>MONTHLY</h3>
+
+            <div class="price">KES 800</div>
+
+            <div class="duration">30 Days</div>
+
+            <button class="buy-btn"
+            onclick="selectPackage('Monthly',800,'30 Days')">
+                BUY NOW
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- PAYMENT MODAL -->
+
+<div class="modal" id="paymentModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">
+            &times;
+        </span>
+
+        <h2>M-PESA PAYMENT</h2>
+
+        <p>
+            Enter your Safaricom number to continue.
+        </p>
+
+        <div class="selected-package">
+
+            <p id="packageName">Selected package</p>
+
+            <strong id="packagePrice">KES 5</strong>
+
+            <p id="packageDuration">30 Minutes</p>
+
+        </div>
+
+        <label for="phone">
+            M-Pesa Phone Number
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="07XXXXXXXX"
+            maxlength="12"
+        >
+
+        <button class="pay-btn" onclick="makePayment()">
+            PAY WITH M-PESA
+        </button>
+
+        <div id="message"></div>
+
+    </div>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminPanel">
+
+    <button class="admin-back" onclick="closeAdmin()">
+        ← CUSTOMER PORTAL
+    </button>
+
+    <h1 style="margin-top:25px">
+        MR.GURU HOTSPOT ADMIN
+    </h1>
+
+    <p style="color:#b4c2d3;margin-top:8px">
+        Management Dashboard
+    </p>
+
+    <div class="admin-grid">
+
+        <div class="admin-card">
+            <p>Total Revenue</p>
+            <h2 id="revenue">KES 0</h2>
+        </div>
+
+        <div class="admin-card">
+            <p>Total Transactions</p>
+            <h2 id="transactions">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <p>Customers</p>
+            <h2 id="customers">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <p>Business</p>
+            <h2>DEMO</h2>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        DEMO DASHBOARD: This website currently uses browser
+        storage for demonstration. Connect a secure backend
+        before accepting real payments.
+    </div>
+
+    <h2 style="margin:30px 0 15px">
+        Recent Transactions
+    </h2>
+
+    <div style="overflow-x:auto">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Phone</th>
+                    <th>Package</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionList"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <strong>MR.GURU HOTSPOT</strong><br>
+
+    Fast. Reliable. Affordable Wi-Fi.<br>
+
+    Secure M-Pesa payments | Affordable internet packages<br>
+
+    © 2026 MR.GURU HOTSPOT. All Rights Reserved.
+
+</footer>
+
+<script>
+
+/* SELECTED PACKAGE */
+
+let selected = {};
+
+/* DEMO TRANSACTION STORAGE */
+
+let sales = JSON.parse(
+    localStorage.getItem("guruSales") || "[]"
+);
+
+/* SELECT PACKAGE */
+
+function selectPackage(name, price, duration) {
+
+    selected = {
+        name: name,
+        price: price,
+        duration: duration
+    };
+
+    document.getElementById("packageName").textContent =
+        name;
+
+    document.getElementById("packagePrice").textContent =
+        "KES " + price;
+
+    document.getElementById("packageDuration").textContent =
+        duration;
+
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("paymentModal").style.display =
+        "flex";
+}
+
+/* CLOSE PAYMENT */
+
+function closeModal() {
+
+    document.getElementById("paymentModal").style.display =
+        "none";
+}
+
+/* PAYMENT DEMO */
+
+function makePayment() {
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const validPhone =
+        /^(?:2547|2541|07|01)\d{8}$/.test(phone);
+
+    const message =
+        document.getElementById("message");
+
+    if (!validPhone) {
+
+        message.style.color = "#ff7474";
+
+        message.textContent =
+            "Enter a valid Kenyan mobile number.";
+
+        return;
+    }
+
+    message.style.color = "#ffd36a";
+
+    message.textContent =
+        "Payment gateway not connected. Configure Safaricom Daraja API to send a real STK Push.";
+
+}
+
+/* ADMIN LOGIN DEMO */
+
+function adminLogin() {
+
+    const password =
+        prompt("Enter administrator password:");
+
+    if (password === "guru123") {
+
+        document.getElementById("customerPage").style.display =
+            "none";
+
+        document.getElementById("adminPanel").style.display =
+            "block";
+
+        updateDashboard();
+
+    } else if (password !== null) {
+
+        alert("Incorrect password!");
+
+    }
+}
+
+/* CLOSE ADMIN */
+
+function closeAdmin() {
+
+    document.getElementById("adminPanel").style.display =
+        "none";
+
+    document.getElementById("customerPage").style.display =
+        "block";
+}
+
+/* UPDATE ADMIN DASHBOARD */
+
+function updateDashboard() {
+
+    let revenue = sales.reduce(
+        (sum, item) => sum + item.price,
+        0
+    );
+
+    document.getElementById("revenue").textContent =
+        "KES " + revenue;
+
+    document.getElementById("transactions").textContent =
+        sales.length;
+
+    document.getElementById("customers").textContent =
+        new Set(
+            sales.map(item => item.phone)
+        ).size;
+
+    const list =
+        document.getElementById("transactionList");
+
+    list.innerHTML = "";
+
+    sales.slice().reverse().forEach(item => {
+
+        const row = document.createElement("tr");
+
+        [
+            item.phone,
+            item.name,
+            "KES " + item.price,
+            item.status
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.style.padding = "13px";
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        list.appendChild(row);
+
+    });
+}
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+window.addEventListener("click", function(event) {
+
+    if (event.target.id === "paymentModal") {
+        closeModal();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
